@@ -1,0 +1,51 @@
+{
+  "schema": "worldloom.extension/1",
+  "id": "earthfields",
+  "title": "地球 · 离线地形与地理要素",
+  "version": "8.0.0",
+  "requires": [
+    {
+      "id": "groundcodec",
+      "version": "1.1.0"
+    }
+  ],
+  "runtime": {
+    "provides": {
+      "calculation": [
+        "earthfields.grid.v2",
+        "earthfields.basis.v3"
+      ]
+    }
+  },
+  "calculations": [
+    {
+      "id": "earthfields.grid",
+      "version": 2,
+      "provider": "earthfields.grid.v2",
+      "description": "从作品自带的全球数据读取地理量。序号 0 为高程，1 为月均气温，2 为月均降水，3 为水域，4 至 6 为地表颜色通道，7 为夜间灯光，8 为远景平均高程。",
+      "profile": "typed",
+      "inputs": [
+        "u",
+        "v",
+        "time",
+        "series",
+        "offset",
+        "gain"
+      ],
+      "tests": []
+    },
+    {
+      "id": "earthfields.basis",
+      "version": 3,
+      "provider": "earthfields.basis.v3",
+      "description": "根据经纬度和采样跨度融合高程、岸线、河网、交通、建成区、气候和灯光，生成稳定的局部地表约束。",
+      "profile": "typed",
+      "inputs": [
+        "u",
+        "v",
+        "span"
+      ],
+      "tests": []
+    }
+  ]
+}
